@@ -22,60 +22,6 @@ export type Work = {
 // 화면 구조를 확인하기 위한 가상 예시입니다. 실제 작업 정보로 교체하세요.
 export const works: Work[] = [
   {
-    slug: "after-the-rain",
-    title: "비가 그친 뒤",
-    category: "video",
-    summary: "도시의 저녁을 담은 브랜드 필름",
-    thumbnail: {
-      src: "/works/after-the-rain.svg",
-      alt: "비 내린 도시의 붉은 노을",
-    },
-    period: "2026.11",
-    role: ["컷 편집", "색 보정", "사운드 디자인"],
-    tools: ["Premiere Pro", "DaVinci Resolve"],
-    client: "개인 프로젝트 · 가상 예시",
-    description:
-      "비가 멈춘 도시의 짧은 순간들을 이어, 하루의 끝에 찾아오는 고요한 온도를 표현했습니다. 느린 호흡의 컷과 따뜻한 색감으로 익숙한 풍경을 새롭게 바라봅니다.",
-    media: [
-      {
-        type: "image",
-        src: "/works/after-the-rain.svg",
-        alt: "브랜드 필름 콘셉트 프레임",
-        width: 1600,
-        height: 900,
-      },
-    ],
-    featured: true,
-    published: true,
-  },
-  {
-    slug: "a-little-more",
-    title: "A little more",
-    category: "motion",
-    summary: "작은 움직임으로 완성한 티저 그래픽",
-    thumbnail: {
-      src: "/works/a-little-more.svg",
-      alt: "파란 원과 노란 타이포그래피",
-    },
-    period: "2026.09",
-    role: ["아트 디렉션", "모션 디자인", "편집"],
-    tools: ["After Effects", "Illustrator"],
-    client: "모션 그래픽 연습 · 가상 예시",
-    description:
-      "한 번 더 바라보게 만드는 작은 움직임에 집중했습니다. 정돈된 타이포그래피와 단순한 도형이 박자에 맞춰 만나며 짧은 문장에 생기를 더합니다.",
-    media: [
-      {
-        type: "image",
-        src: "/works/a-little-more.svg",
-        alt: "모션 그래픽 타이틀 프레임",
-        width: 1600,
-        height: 900,
-      },
-    ],
-    featured: true,
-    published: true,
-  },
-  {
     slug: "slow-morning",
     title: "Slow Morning",
     category: "detail-page",
