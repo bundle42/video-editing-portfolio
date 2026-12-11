@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { EmailCopy } from "@/components/email-copy";
+import { profile } from "@/data/profile";
+
+export const metadata: Metadata = { title: "소개" };
+
+export default function AboutPage() {
+  return (
+    <div className="page-shell about-page">
+      <div className="eyebrow"><span>A LITTLE ABOUT ME</span><span>SEOUL, KR</span></div>
+      <div className="about-intro"><p className="section-kicker">반갑습니다, {profile.name}입니다.</p><h1>장면을 고르고,<br /><span>이야기를 잇습니다.</span></h1><p className="about-lead">{profile.introduction}</p></div>
+      <div className="about-columns"><section><p className="section-kicker">WHAT I DO</p><h2>할 수 있는 일</h2><ul className="capability-list">{profile.capabilities.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}<span aria-hidden="true">↗</span></li>)}</ul></section><section><p className="section-kicker">TOOLS & EXPERIENCE</p><h2>도구와 경험</h2><div className="tool-list">{profile.tools.map((tool) => <span className="tag" key={tool}>{tool}</span>)}</div><div className="education-list">{profile.education.map((item) => <div key={item.name}><span>{item.period}</span><p>{item.name}<small>{item.detail}</small></p></div>)}</div>{profile.resume && <a className="resume-link" href={profile.resume} download>이력서 내려받기 (PDF) ↗</a>}</section></div>
+      <section className="contact-panel"><div><p className="section-kicker">LET’S WORK TOGETHER</p><h2>좋은 장면을<br />함께 만들어 볼까요?</h2></div><div><a href={`mailto:${profile.email}`} className="contact-email">{profile.email} ↗</a><EmailCopy email={profile.email} /></div></section>
+      <Link href="/works" className="text-link">작업 아카이브 보기 ↗</Link>
+    </div>
+  );
+}
