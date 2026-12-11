@@ -8,7 +8,7 @@ export function WorkCard({ work, index }: { work: Work; index: number }) {
     <article className="work-card">
       <Link href={`/works/${work.slug}`} className="work-card-link">
         <div className={`work-thumb ${work.category === "poster" ? "work-thumb-poster" : ""}`}>
-          <Image src={work.thumbnail.src} alt={work.thumbnail.alt} fill sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 33vw" priority={index < 2} />
+          <Image src={work.thumbnail.src} alt={work.thumbnail.alt} fill sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 33vw" priority={index < 2} unoptimized={work.thumbnail.src.startsWith("https://img.youtube.com/")} />
           <span className="thumb-index">0{index + 1}</span>
           <span className="thumb-arrow" aria-hidden="true">↗</span>
         </div>
