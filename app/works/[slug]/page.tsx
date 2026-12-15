@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { categoryLabel, publishedWorks } from "@/data/works";
 
@@ -16,7 +17,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return work ? { title: work.title, description: work.summary, openGraph: { title: work.title, description: work.summary, images: [work.thumbnail.src] } } : {};
 }
 
-export default async function WorkDetailPage({ params }: Props) {
+export default function WorkDetailPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="page-shell detail-page" aria-busy="true" />}>
+      <WorkDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function WorkDetailContent({ params }: Props) {
   const { slug } = await params;
   const index = publishedWorks.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
