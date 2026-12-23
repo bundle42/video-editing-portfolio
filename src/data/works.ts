@@ -49,6 +49,40 @@ export const works: Work[] = [
     published: true,
   },
   {
+    slug: "keroro1",
+    title: "케로로",
+    category: "detail-page",
+    summary: "캐릭터 일러스트 연습",
+    thumbnail: {
+      src: "/works/자작2.png",
+      alt: "케로로 캐릭터 일러스트 연습",
+    },
+    period: "2026.07.01",
+    role: ["캐릭터 기획", "일러스트 디자인"],
+    tools: ["Illustration"],
+    client: "일러스트 연습",
+    description:
+      "일러스트 연습으로 캐릭터 그리기 과제입니다. 케로로라는 캐릭터로 펜툴 연습을 진행하였습니다.",
+    media: [
+      {
+        type: "image",
+        src: "/works/자작2.png",
+        alt: "자작 케로로2",
+        width: 230,
+        height: 218,
+      },
+      {
+        type: "image",
+        src: "/works/자작1.png",
+        alt: "자작 케로로1",
+        width: 190,
+        height: 195,
+      },
+    ],
+    featured: true,
+    published: true,
+  },
+  {
     slug: "death-note-character-poster",
     title: "DEATH NOTE",
     category: "poster",
