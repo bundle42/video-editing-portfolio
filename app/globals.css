@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4f1eb;
-  --ink: #20211f;
-  --muted: #68675f;
-  --line: #d8d4cb;
-  --accent: #aa351f;
-  --blue: #263e83;
+  color-scheme: dark;
+  --paper: #17181a;
+  --ink: #f0ede7;
+  --muted: #aaa8a2;
+  --line: #38393b;
+  --accent: #ef8066;
+  --blue: #91aaf0;
+  --surface: #222326;
+  --surface-raised: #292a2d;
   --font-body: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
 }
@@ -163,7 +166,7 @@ p {
 }
 .hero-description {
   max-width: 410px;
-  color: #686861;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
   word-break: keep-all;
@@ -174,7 +177,7 @@ p {
   align-items: center;
   gap: 32px;
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   padding: 15px 19px;
   font-size: 11px;
   transition:
@@ -183,6 +186,7 @@ p {
 }
 .button-link:hover {
   background: var(--accent);
+  color: var(--paper);
   transform: translateY(-2px);
 }
 .hero-capabilities {
@@ -196,7 +200,7 @@ p {
   border-radius: 30px;
   padding: 8px 12px;
   font-size: 10px;
-  color: #5f5e57;
+  color: var(--muted);
 }
 .hero-art {
   width: 100%;
@@ -239,7 +243,7 @@ p {
   inset: 0 15%;
   z-index: 1;
   overflow: hidden;
-  background: #d4cfc3;
+  background: var(--surface-raised);
 }
 .hero-carousel-single .art-frame {
   inset-inline: 0;
@@ -470,7 +474,7 @@ p {
 .work-thumb {
   position: relative;
   aspect-ratio: 1.38;
-  background: #e2ded5;
+  background: var(--surface-raised);
   overflow: hidden;
 }
 .work-thumb img {
@@ -547,7 +551,7 @@ p {
   color: var(--accent);
 }
 .site-footer {
-  background: #eae7df;
+  background: var(--surface);
   padding: 39px 7.2% 24px;
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
@@ -566,7 +570,7 @@ p {
 .site-footer p,
 .site-footer > a:not(.footer-brand) {
   font-size: 10px;
-  color: #66655e;
+  color: var(--muted);
 }
 .site-footer small {
   grid-column: 1/-1;
@@ -615,7 +619,7 @@ p {
   border: 1px solid var(--line);
   border-radius: 30px;
   font-size: 10px;
-  color: #66655e;
+  color: var(--muted);
   transition: all 0.18s;
 }
 .filter-chip span {
@@ -630,7 +634,7 @@ p {
   border-color: var(--ink);
 }
 .filter-chip[aria-current="page"] span {
-  color: #d4d0c8;
+  color: var(--paper);
 }
 .empty-state {
   padding: 90px 20px;
@@ -687,7 +691,7 @@ p {
 .detail-image {
   width: 100%;
   overflow: hidden;
-  background: #e6e1d7;
+  background: var(--surface-raised);
 }
 .detail-image img {
   display: block;
@@ -745,7 +749,7 @@ p {
   max-width: 520px;
   font-size: 14px;
   line-height: 2;
-  color: #5f5e57;
+  color: var(--muted);
   word-break: keep-all;
 }
 .project-facts {
@@ -890,7 +894,7 @@ p {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  background: #e8e4db;
+  background: var(--surface-raised);
   padding: 50px 6%;
   margin-bottom: 34px;
 }
