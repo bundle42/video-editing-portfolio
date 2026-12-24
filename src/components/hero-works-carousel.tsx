@@ -45,7 +45,7 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
   const previous = works[(activeIndex - 1 + works.length) % works.length];
   const next = works[(activeIndex + 1) % works.length];
 
-  const visual = (item: Work, index: number) => (
+  const visual = (item: Work) => (
     <>
       <Image
         className="hero-work-image"
@@ -65,12 +65,6 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
         }}
         unoptimized={item.thumbnail.src.startsWith("https://img.youtube.com/")}
       />
-      <span className="hero-work-shade" />
-      <span className="hero-work-caption">
-        <span>{item.category.toUpperCase()} · {String(index + 1).padStart(2, "0")}/{String(works.length).padStart(2, "0")}</span>
-        <strong>{item.title}</strong>
-        <span>{item.summary}</span>
-      </span>
     </>
   );
 
@@ -102,17 +96,21 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
       <div className="art-frame">
         {slide.previousIndex !== null && (
           <div key={`out-${slide.revision}`} className={`hero-slide-out ${slide.direction === 1 ? "slide-forward" : "slide-back"}`} aria-hidden="true">
-            {visual(works[slide.previousIndex], slide.previousIndex)}
+            {visual(works[slide.previousIndex])}
           </div>
         )}
         <Link key={`in-${slide.revision}`} className={`hero-work-link${slide.revision ? ` hero-slide-in ${slide.direction === 1 ? "slide-forward" : "slide-back"}` : ""}`} href={`/works/${work.slug}`} aria-label={`${work.title} 작품 보기`}>
-          {visual(work, activeIndex)}
+          {visual(work)}
         </Link>
         {works.length > 1 && <div className="hero-carousel-controls" aria-label="작품 탐색">
           <button type="button" onClick={() => move(-1)} aria-label="이전 작품">‹</button>
           <button type="button" onClick={() => move(1)} aria-label="다음 작품">›</button>
         </div>}
       </div>
+      <Link key={`caption-${slide.revision}`} className="hero-work-caption" href={`/works/${work.slug}`}>
+        <span>{work.period}</span>
+        <strong>{work.title}</strong>
+      </Link>
       </div>
       <span className="art-side-note">MOTION / IMAGE / STORY</span>
     </div>

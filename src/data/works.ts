@@ -83,8 +83,8 @@ export const works: Work[] = [
         height: 195,
       },
     ],
-    featured: false,
-    published: false,
+    featured: true,
+    published: true,
   },
   {
     slug: "death-note-character-poster",
