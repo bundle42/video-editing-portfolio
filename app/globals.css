@@ -262,6 +262,11 @@ p {
 }
 .hero-preview img {
   object-fit: cover;
+  animation: hero-preview-enter 650ms ease-out both;
+}
+@keyframes hero-preview-enter {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
 }
 .art-frame {
   position: absolute;
@@ -281,7 +286,6 @@ p {
 }
 .hero-work-image {
   object-fit: cover;
-  animation: hero-work-enter 0.45s ease both;
 }
 .hero-work-poster {
   object-fit: contain;
@@ -341,15 +345,33 @@ p {
 .hero-carousel-controls button:focus-visible {
   background: var(--accent);
 }
-@keyframes hero-work-enter {
-  from {
-    opacity: 0.55;
-    transform: scale(1.025);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.hero-slide-in,
+.hero-slide-out {
+  --slide-offset: 22px;
+  animation-duration: 750ms;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: both;
+}
+.slide-back {
+  --slide-offset: -22px;
+}
+.hero-slide-in {
+  animation-name: hero-slide-enter;
+}
+.hero-slide-out {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation-name: hero-slide-leave;
+}
+@keyframes hero-slide-enter {
+  from { opacity: 0; transform: translateX(var(--slide-offset)) scale(1.025); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes hero-slide-leave {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: 0; transform: translateX(calc(var(--slide-offset) * -1)) scale(0.985); }
 }
 .art-sun {
   position: absolute;

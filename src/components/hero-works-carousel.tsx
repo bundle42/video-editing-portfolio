@@ -6,22 +6,60 @@ import { useEffect, useState } from "react";
 import type { Work } from "@/data/works";
 
 export function HeroWorksCarousel({ works }: { works: Work[] }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slide, setSlide] = useState<{
+    index: number;
+    previousIndex: number | null;
+    direction: -1 | 1;
+    revision: number;
+  }>({ index: 0, previousIndex: null, direction: 1, revision: 0 });
+  const activeIndex = slide.index;
+
+  const move = (direction: -1 | 1) => {
+    setSlide((current) => ({
+      index: (current.index + direction + works.length) % works.length,
+      previousIndex: current.index,
+      direction,
+      revision: current.revision + 1,
+    }));
+  };
 
   useEffect(() => {
     if (works.length < 2) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % works.length);
+    const timer = window.setTimeout(() => {
+      setSlide((current) => ({
+        index: (current.index + 1) % works.length,
+        previousIndex: current.index,
+        direction: 1,
+        revision: current.revision + 1,
+      }));
     }, 3000);
-    return () => window.clearInterval(timer);
-  }, [works.length]);
+    return () => window.clearTimeout(timer);
+  }, [works.length, slide.revision]);
 
   if (works.length === 0) return null;
   const work = works[activeIndex];
   const previous = works[(activeIndex - 1 + works.length) % works.length];
   const next = works[(activeIndex + 1) % works.length];
-  const move = (direction: -1 | 1) =>
-    setActiveIndex((current) => (current + direction + works.length) % works.length);
+
+  const visual = (item: Work, index: number) => (
+    <>
+      <Image
+        className={`hero-work-image${item.category === "poster" ? " hero-work-poster" : ""}`}
+        src={item.thumbnail.src}
+        alt={item.thumbnail.alt}
+        fill
+        sizes="(max-width: 760px) 65vw, 30vw"
+        loading="eager"
+        unoptimized={item.thumbnail.src.startsWith("https://img.youtube.com/")}
+      />
+      <span className="hero-work-shade" />
+      <span className="hero-work-caption">
+        <span>{item.category.toUpperCase()} · {String(index + 1).padStart(2, "0")}/{String(works.length).padStart(2, "0")}</span>
+        <strong>{item.title}</strong>
+        <span>{item.summary}</span>
+      </span>
+    </>
+  );
 
   const preview = (item: Work, direction: -1 | 1) => (
     <button
@@ -32,6 +70,7 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
       tabIndex={-1}
     >
       <Image
+        key={item.slug}
         src={item.thumbnail.src}
         alt=""
         fill
@@ -48,23 +87,13 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
       {works.length > 1 && preview(previous, -1)}
       {works.length > 1 && preview(next, 1)}
       <div className="art-frame">
-        <Link className="hero-work-link" href={`/works/${work.slug}`} aria-label={`${work.title} 작품 보기`}>
-          <Image
-            key={work.slug}
-            className={`hero-work-image${work.category === "poster" ? " hero-work-poster" : ""}`}
-            src={work.thumbnail.src}
-            alt={work.thumbnail.alt}
-            fill
-            sizes="(max-width: 760px) 85vw, 40vw"
-            loading="eager"
-            unoptimized={work.thumbnail.src.startsWith("https://img.youtube.com/")}
-          />
-          <span className="hero-work-shade" />
-          <span className="hero-work-caption">
-            <span>{work.category.toUpperCase()} · {String(activeIndex + 1).padStart(2, "0")}/{String(works.length).padStart(2, "0")}</span>
-            <strong>{work.title}</strong>
-            <span>{work.summary}</span>
-          </span>
+        {slide.previousIndex !== null && (
+          <div key={`out-${slide.revision}`} className={`hero-slide-out ${slide.direction === 1 ? "slide-forward" : "slide-back"}`} aria-hidden="true">
+            {visual(works[slide.previousIndex], slide.previousIndex)}
+          </div>
+        )}
+        <Link key={`in-${slide.revision}`} className={`hero-work-link${slide.revision ? ` hero-slide-in ${slide.direction === 1 ? "slide-forward" : "slide-back"}` : ""}`} href={`/works/${work.slug}`} aria-label={`${work.title} 작품 보기`}>
+          {visual(work, activeIndex)}
         </Link>
         {works.length > 1 && <div className="hero-carousel-controls" aria-label="작품 탐색">
           <button type="button" onClick={() => move(-1)} aria-label="이전 작품">‹</button>
