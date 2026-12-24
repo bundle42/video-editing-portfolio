@@ -32,6 +32,63 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
+.site-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  pointer-events: none;
+  animation: splash-away 1.65s ease-in-out both;
+}
+.splash-content {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  animation: splash-reveal 700ms ease-out both;
+}
+.splash-mark {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 32px var(--font-display);
+}
+.splash-name {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.splash-subtitle {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+}
+.splash-line {
+  width: 100%;
+  height: 1px;
+  margin-top: 10px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: splash-line 1.2s ease-out both;
+}
+@keyframes splash-away {
+  0%, 65% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes splash-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splash-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .cursor-stars {
   position: fixed;
   inset: 0;
@@ -1340,6 +1397,9 @@ button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .site-splash {
+    display: none;
+  }
   .cursor-stars {
     display: none;
   }
