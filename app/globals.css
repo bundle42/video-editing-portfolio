@@ -32,6 +32,31 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
+.cursor-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cursor-star {
+  position: absolute;
+  color: #ffec9a;
+  font-size: var(--star-size);
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 216, 110, 0.85);
+  animation: cursor-star-fall 650ms ease-out forwards;
+}
+@keyframes cursor-star-fall {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--star-drift), 24px) scale(0.2) rotate(35deg);
+  }
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -1267,6 +1292,9 @@ button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cursor-stars {
+    display: none;
+  }
   *,
   *::before,
   *::after {
