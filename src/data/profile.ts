@@ -2,7 +2,7 @@ export const profile = {
   name: "김민성",
   studio: "CUT ARCHIVE",
   role: "영상편집자 · 웹개발자",
-  headline: "Vidio Edit\nPoster 디자인",
+  headline: "Video\nPoster 디자인",
   introduction:
     "이야기의 흐름을 읽고, 장면 사이의 리듬을 설계합니다. 영상 편집부터 모션 그래픽까지 화면에 필요한 감각을 만듭니다.",
   email: "zzz9785@naver.com",

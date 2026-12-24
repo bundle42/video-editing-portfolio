@@ -5,7 +5,10 @@ import { WorkCard } from "@/components/work-card";
 import { HeroWorksCarousel } from "@/components/hero-works-carousel";
 
 export default function Home() {
-  const featured = publishedWorks.filter((work) => work.featured).slice(0, 3);
+  const posters = publishedWorks.filter((work) => work.category === "poster");
+  const featuredVideos = publishedWorks
+    .filter((work) => work.category === "video" && work.featured)
+    .slice(0, 3);
   return (
     <div className="home-page">
       <section className="hero page-shell">
@@ -29,14 +32,12 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <HeroWorksCarousel works={publishedWorks} />
+        <HeroWorksCarousel works={posters} />
         <div className="hero-bottom">
           <span>
             작업을 확인하세요 <b>↓</b>
           </span>
-          <span>
-            SELECTED WORKS / {String(publishedWorks.length).padStart(3, "0")}
-          </span>
+          <span>POSTER WORKS / {String(posters.length).padStart(3, "0")}</span>
         </div>
       </section>
       {profile.showreel && (
@@ -55,13 +56,13 @@ export default function Home() {
           </div>
         </section>
       )}
-      {featured.length > 0 && (
+      {featuredVideos.length > 0 && (
         <section className="featured-section page-shell">
           <div className="section-title">
             <div>
-              <p className="section-kicker">A FEW THINGS I’VE MADE</p>
+              <p className="section-kicker">SELECTED VIDEO WORKS</p>
               <h2>
-                대표 작업<span className="heading-period">.</span>
+                영상 작업<span className="heading-period">.</span>
               </h2>
             </div>
             <Link className="text-link" href="/works">
@@ -69,7 +70,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="work-grid">
-            {featured.map((work, index) => (
+            {featuredVideos.map((work, index) => (
               <WorkCard key={work.slug} work={work} index={index} />
             ))}
           </div>
