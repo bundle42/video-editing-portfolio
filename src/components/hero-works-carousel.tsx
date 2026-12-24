@@ -18,11 +18,35 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
 
   if (works.length === 0) return null;
   const work = works[activeIndex];
+  const previous = works[(activeIndex - 1 + works.length) % works.length];
+  const next = works[(activeIndex + 1) % works.length];
   const move = (direction: -1 | 1) =>
     setActiveIndex((current) => (current + direction + works.length) % works.length);
 
+  const preview = (item: Work, direction: -1 | 1) => (
+    <button
+      type="button"
+      className={`hero-preview ${direction === -1 ? "hero-preview-left" : "hero-preview-right"}`}
+      onClick={() => move(direction)}
+      aria-label={`${direction === -1 ? "이전" : "다음"} 작품 ${item.title} 보기`}
+      tabIndex={-1}
+    >
+      <Image
+        src={item.thumbnail.src}
+        alt=""
+        fill
+        sizes="(max-width: 560px) 45vw, 25vw"
+        loading="eager"
+        unoptimized={item.thumbnail.src.startsWith("https://img.youtube.com/")}
+      />
+    </button>
+  );
+
   return (
     <div className="hero-art">
+      <div className={`hero-carousel-stage${works.length === 1 ? " hero-carousel-single" : ""}`}>
+      {works.length > 1 && preview(previous, -1)}
+      {works.length > 1 && preview(next, 1)}
       <div className="art-frame">
         <Link className="hero-work-link" href={`/works/${work.slug}`} aria-label={`${work.title} 작품 보기`}>
           <Image
@@ -42,10 +66,11 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
             <span>{work.summary}</span>
           </span>
         </Link>
-        <div className="hero-carousel-controls" aria-label="작품 탐색">
+        {works.length > 1 && <div className="hero-carousel-controls" aria-label="작품 탐색">
           <button type="button" onClick={() => move(-1)} aria-label="이전 작품">‹</button>
           <button type="button" onClick={() => move(1)} aria-label="다음 작품">›</button>
-        </div>
+        </div>}
+      </div>
       </div>
       <span className="art-side-note">MOTION / IMAGE / STORY</span>
     </div>

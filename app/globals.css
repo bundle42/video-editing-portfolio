@@ -118,7 +118,7 @@ button {
   min-height: 610px;
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
   padding-top: 50px;
   padding-bottom: 85px;
@@ -200,16 +200,49 @@ p {
 }
 .hero-art {
   width: 100%;
-  max-width: 480px;
+  max-width: 680px;
   justify-self: end;
   position: relative;
-  padding: 22px 19px 29px 22px;
+  padding: 22px 19px 29px 0;
 }
-.art-frame {
+.hero-carousel-stage {
   height: 390px;
   position: relative;
+  isolation: isolate;
+}
+.hero-preview {
+  position: absolute;
+  top: 7%;
+  width: 58%;
+  height: 86%;
+  overflow: hidden;
+  border: 0;
+  background: #282725;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.25s;
+}
+.hero-preview:hover {
+  opacity: 1;
+}
+.hero-preview-left {
+  left: 0;
+}
+.hero-preview-right {
+  right: 0;
+}
+.hero-preview img {
+  object-fit: cover;
+}
+.art-frame {
+  position: absolute;
+  inset: 0 15%;
+  z-index: 1;
   overflow: hidden;
   background: #d4cfc3;
+}
+.hero-carousel-single .art-frame {
+  inset-inline: 0;
 }
 .hero-work-link {
   position: absolute;
@@ -280,8 +313,14 @@ p {
   background: var(--accent);
 }
 @keyframes hero-work-enter {
-  from { opacity: 0.55; transform: scale(1.025); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0.55;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 .art-sun {
   position: absolute;
@@ -929,7 +968,7 @@ button:focus-visible {
   }
   .hero {
     min-height: 570px;
-    grid-template-columns: 1fr 0.78fr;
+    grid-template-columns: 1fr 0.9fr;
   }
   .hero h1 {
     font-size: clamp(39px, 6vw, 60px);
@@ -938,7 +977,7 @@ button:focus-visible {
     padding-left: 5px;
     padding-right: 10px;
   }
-  .art-frame {
+  .hero-carousel-stage {
     height: 320px;
   }
   .art-sun {
@@ -1024,15 +1063,15 @@ button:focus-visible {
     padding: 7px 10px;
   }
   .hero-art {
-    width: 83%;
+    width: 100%;
     max-width: none;
     align-self: flex-end;
     margin-top: 25px;
     padding: 16px 14px 22px 15px;
   }
-  .art-frame {
+  .hero-carousel-stage {
     height: auto;
-    aspect-ratio: 1/1;
+    aspect-ratio: 1.12;
   }
   .art-sun {
     width: 28%;
