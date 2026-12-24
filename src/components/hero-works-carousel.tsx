@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import type { Work } from "@/data/works";
 
 export function HeroWorksCarousel({ works }: { works: Work[] }) {
@@ -12,6 +12,7 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
     direction: -1 | 1;
     revision: number;
   }>({ index: 0, previousIndex: null, direction: 1, revision: 0 });
+  const [measuredRatios, setMeasuredRatios] = useState<Record<string, number>>({});
   const activeIndex = slide.index;
 
   const move = (direction: -1 | 1) => {
@@ -38,18 +39,30 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
 
   if (works.length === 0) return null;
   const work = works[activeIndex];
+  const ratio = work.thumbnail.width && work.thumbnail.height
+    ? work.thumbnail.width / work.thumbnail.height
+    : measuredRatios[work.thumbnail.src] ?? 4 / 3;
   const previous = works[(activeIndex - 1 + works.length) % works.length];
   const next = works[(activeIndex + 1) % works.length];
 
   const visual = (item: Work, index: number) => (
     <>
       <Image
-        className={`hero-work-image${item.category === "poster" ? " hero-work-poster" : ""}`}
+        className="hero-work-image"
         src={item.thumbnail.src}
         alt={item.thumbnail.alt}
         fill
         sizes="(max-width: 760px) 65vw, 30vw"
         loading="eager"
+        onLoad={(event) => {
+          if (item.thumbnail.width && item.thumbnail.height) return;
+          const image = event.currentTarget;
+          if (image.naturalWidth && image.naturalHeight) {
+            const measured = image.naturalWidth / image.naturalHeight;
+            setMeasuredRatios((current) => current[item.thumbnail.src] === measured
+              ? current : { ...current, [item.thumbnail.src]: measured });
+          }
+        }}
         unoptimized={item.thumbnail.src.startsWith("https://img.youtube.com/")}
       />
       <span className="hero-work-shade" />
@@ -83,7 +96,7 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
 
   return (
     <div className="hero-art">
-      <div className={`hero-carousel-stage${works.length === 1 ? " hero-carousel-single" : ""}`}>
+      <div className={`hero-carousel-stage${works.length === 1 ? " hero-carousel-single" : ""}`} style={{ "--work-ratio": ratio } as CSSProperties}>
       {works.length > 1 && preview(previous, -1)}
       {works.length > 1 && preview(next, 1)}
       <div className="art-frame">

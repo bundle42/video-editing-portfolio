@@ -8,7 +8,7 @@ export type Work = {
   title: string;
   category: string;
   summary: string;
-  thumbnail: { src: string; alt: string };
+  thumbnail: { src: string; alt: string; width?: number; height?: number };
   period: string;
   role: string[];
   tools: string[];
@@ -29,6 +29,8 @@ export const works: Work[] = [
     thumbnail: {
       src: "/works/slow-morning.svg",
       alt: "차와 머그를 담은 따뜻한 제품 이미지",
+      width: 1600,
+      height: 1800,
     },
     period: "2026.07.01",
     role: ["콘텐츠 기획", "상세 페이지 디자인"],
@@ -56,6 +58,8 @@ export const works: Work[] = [
     thumbnail: {
       src: "/works/자작2.png",
       alt: "케로로 캐릭터 일러스트 연습",
+      width: 230,
+      height: 218,
     },
     period: "2026.07.01",
     role: ["캐릭터 기획", "일러스트 디자인"],
@@ -79,8 +83,8 @@ export const works: Work[] = [
         height: 195,
       },
     ],
-    featured: true,
-    published: true,
+    featured: false,
+    published: false,
   },
   {
     slug: "death-note-character-poster",
@@ -90,6 +94,8 @@ export const works: Work[] = [
     thumbnail: {
       src: "/works/deathnote-poster.png",
       alt: "데스노트 라이토와 L 캐릭터 포스터",
+      width: 736,
+      height: 920,
     },
     period: "2026.12.09",
     role: ["아트 디렉션", "그래픽 디자인", "타이포그래피"],
@@ -117,6 +123,8 @@ export const works: Work[] = [
     thumbnail: {
       src: "/works/hanni-poster.png",
       alt: "하니의 블루 컬러 에디토리얼 포스터",
+      width: 736,
+      height: 981,
     },
     period: "2026.12.10",
     role: ["아트 디렉션", "그래픽 디자인", "레이아웃 디자인"],
@@ -143,6 +151,8 @@ export const works: Work[] = [
     summary: "쇼츠",
     thumbnail: {
       src: "https://img.youtube.com/vi/GD4wT0XmxOA/hqdefault.jpg",
+      width: 480,
+      height: 360,
       alt: "쇼츠 요리 상상 vs 현실 썸네일",
     },
     period: "2026.11.12",
@@ -162,6 +172,8 @@ export const works: Work[] = [
     thumbnail: {
       src: "/works/monolith-poster.png",
       alt: "MONOLITH 흑백 아티스트 에디토리얼 포스터",
+      width: 595,
+      height: 745,
     },
     period: "2026.12.16",
     role: ["아트 디렉션", "그래픽 디자인", "타이포그래피"],
@@ -190,6 +202,8 @@ export const works: Work[] = [
     thumbnail: {
       src: "/works/the-dark-night-poster.png",
       alt: "THE DARK KNIGHT 배트맨과 조커 캐릭터 포스터",
+      width: 393,
+      height: 590,
     },
     period: "2026.12.15",
     role: ["아트 디렉션", "그래픽 디자인", "타이포그래피"],

@@ -235,30 +235,33 @@ p {
   padding: 22px 19px 29px 0;
 }
 .hero-carousel-stage {
+  --frame-width: min(70%, calc(100cqh * var(--work-ratio)));
   height: 390px;
   position: relative;
   isolation: isolate;
+  container-type: size;
 }
 .hero-preview {
   position: absolute;
-  top: 7%;
-  width: 58%;
-  height: 86%;
+  top: 50%;
+  width: calc(var(--frame-width) * 0.86);
+  aspect-ratio: var(--work-ratio);
+  translate: 0 -50%;
   overflow: hidden;
   border: 0;
   background: #282725;
   cursor: pointer;
   opacity: 0.72;
-  transition: opacity 0.25s;
+  transition: opacity 0.25s, width 750ms cubic-bezier(0.22, 0.61, 0.36, 1), aspect-ratio 750ms cubic-bezier(0.22, 0.61, 0.36, 1), left 750ms cubic-bezier(0.22, 0.61, 0.36, 1), right 750ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .hero-preview:hover {
   opacity: 1;
 }
 .hero-preview-left {
-  left: 0;
+  left: calc(50% - var(--frame-width) * 0.66);
 }
 .hero-preview-right {
-  right: 0;
+  right: calc(50% - var(--frame-width) * 0.66);
 }
 .hero-preview img {
   object-fit: cover;
@@ -270,13 +273,18 @@ p {
 }
 .art-frame {
   position: absolute;
-  inset: 0 15%;
+  top: 50%;
+  left: 50%;
+  width: var(--frame-width);
+  aspect-ratio: var(--work-ratio);
+  translate: -50% -50%;
   z-index: 1;
   overflow: hidden;
   background: var(--surface-raised);
+  transition: width 750ms cubic-bezier(0.22, 0.61, 0.36, 1), aspect-ratio 750ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.hero-carousel-single .art-frame {
-  inset-inline: 0;
+.hero-carousel-single {
+  --frame-width: min(100%, calc(100cqh * var(--work-ratio)));
 }
 .hero-work-link {
   position: absolute;
@@ -285,9 +293,6 @@ p {
   overflow: hidden;
 }
 .hero-work-image {
-  object-fit: cover;
-}
-.hero-work-poster {
   object-fit: contain;
   background: #282725;
 }
