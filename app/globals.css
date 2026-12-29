@@ -704,9 +704,27 @@ p {
   font-size: clamp(18px, 2.5vw, 27px);
   font-style: italic;
 }
-.home-cta a span {
+.home-cta a span[aria-hidden="true"] {
   font: 14px var(--font-body);
   color: var(--accent);
+}
+.home-cta-text {
+  background: linear-gradient(140deg, var(--accent) 45%, var(--ink) 55%);
+  background-size: 300% 100%;
+  background-position: right bottom;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: background-position 650ms ease-in-out;
+}
+.home-cta a:hover .home-cta-text,
+.home-cta a:focus-visible .home-cta-text {
+  background-position: left bottom;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-cta-text {
+    transition: none;
+  }
 }
 .site-footer {
   background: var(--surface);
@@ -1067,6 +1085,23 @@ p {
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.22;
   margin: 0;
+  width: fit-content;
+  background: linear-gradient(140deg, var(--accent) 45%, var(--ink) 55%);
+  background-size: 300% 100%;
+  background-position: right bottom;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: background-position 650ms ease-in-out;
+}
+.contact-panel h2:hover,
+.contact-panel h2:focus-within {
+  background-position: left bottom;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-panel h2 {
+    transition: none;
+  }
 }
 .contact-panel > div:last-child {
   display: flex;

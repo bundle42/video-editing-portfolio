@@ -66,7 +66,7 @@ export default function AboutPage() {
       <section className="contact-panel">
         <div>
           <p className="section-kicker">LET'S WORK TOGETHER</p>
-          <h2>영상 제작 및 제품 홍보 문의</h2>
+            <h2><a href={`mailto:${profile.email}`}>영상 제작 및 제품 홍보 문의</a></h2>
         </div>
         <div>
           <a href={`mailto:${profile.email}`} className="contact-email">

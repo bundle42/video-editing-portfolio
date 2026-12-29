@@ -79,7 +79,7 @@ export default function Home() {
       <section className="home-cta page-shell">
         <p>THE NEXT FRAME IS YOURS</p>
         <Link href="/about">
-          함께 이야기를 만들어 볼까요? <span aria-hidden="true">↗</span>
+          <span className="home-cta-text">함께 이야기를 만들어 볼까요?</span> <span aria-hidden="true">↗</span>
         </Link>
       </section>
     </div>
