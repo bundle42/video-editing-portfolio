@@ -862,10 +862,15 @@ p {
 }
 .detail-media {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
   gap: 12px;
 }
 .detail-image {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   background: var(--surface-raised);
 }
@@ -878,6 +883,10 @@ p {
 }
 .detail-media-tall {
   max-width: 860px;
+  margin-inline: auto;
+}
+.detail-media-tall .detail-image {
+  max-width: 100%;
   margin-inline: auto;
 }
 .detail-media-tall .detail-image img {
@@ -1546,4 +1555,11 @@ button:focus-visible {
 }
 .work-thumb.work-thumb-poster img {
   object-fit: contain;
+}
+.work-thumb.work-thumb-detail img {
+  object-fit: contain;
+}
+.work-card-link:hover .work-thumb-detail img,
+.work-card-link:focus-visible .work-thumb-detail img {
+  transform: none;
 }
