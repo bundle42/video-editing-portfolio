@@ -1560,6 +1560,8 @@ button:focus-visible {
   object-fit: contain;
 }
 .work-card-link:hover .work-thumb-detail img,
-.work-card-link:focus-visible .work-thumb-detail img {
+.work-card-link:focus-visible .work-thumb-detail img,
+.work-card-link:hover .work-thumb-poster img,
+.work-card-link:focus-visible .work-thumb-poster img {
   transform: none;
 }
