@@ -2,8 +2,35 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Work } from "@/data/works";
+
+function HeroWorkCaption({ work }: { work: Work }) {
+  const captionRef = useRef<HTMLAnchorElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [compact, setCompact] = useState(false);
+
+  useLayoutEffect(() => {
+    const caption = captionRef.current;
+    const measure = measureRef.current;
+    if (!caption || !measure) return;
+
+    const update = () => setCompact(measure.getBoundingClientRect().width > caption.clientWidth);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(caption);
+    observer.observe(measure);
+    return () => observer.disconnect();
+  }, [work.title]);
+
+  return (
+    <Link ref={captionRef} className="hero-work-caption" href={`/works/${work.slug}`}>
+      <span>{work.period}</span>
+      <strong className={compact ? "hero-title-compact" : undefined}>{work.title}</strong>
+      <span ref={measureRef} className="hero-title-measure" aria-hidden="true">{work.title}</span>
+    </Link>
+  );
+}
 
 export function HeroWorksCarousel({ works }: { works: Work[] }) {
   const [slide, setSlide] = useState<{
@@ -107,10 +134,7 @@ export function HeroWorksCarousel({ works }: { works: Work[] }) {
           <button type="button" onClick={() => move(1)} aria-label="다음 작품">›</button>
         </div>}
       </div>
-      <Link key={`caption-${slide.revision}`} className="hero-work-caption" href={`/works/${work.slug}`}>
-        <span>{work.period}</span>
-        <strong>{work.title}</strong>
-      </Link>
+      <HeroWorkCaption key={`caption-${slide.revision}`} work={work} />
       </div>
       <span className="art-side-note">MOTION / IMAGE / STORY</span>
     </div>
