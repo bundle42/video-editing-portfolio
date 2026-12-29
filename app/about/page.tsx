@@ -33,13 +33,16 @@ export default function AboutPage() {
         <section>
           <p className="section-kicker">TOOLS & EXPERIENCE</p>
           <h2>도구와 경험</h2>
-          <div className="tool-list">
-            {profile.tools.map((tool) => (
-              <span className="tag" key={tool}>
-                {tool}
-              </span>
-            ))}
-          </div>
+          {profile.toolGroups.map((group) => (
+            <div className="tool-group" key={group.name}>
+              <h3>{group.name}</h3>
+              <div className="tool-list">
+                {group.tools.map((tool) => (
+                  <span className="tag" key={tool}>{tool}</span>
+                ))}
+              </div>
+            </div>
+          ))}
           <div className="education-list">
             {profile.education.map((item) => (
               <div key={item.name}>

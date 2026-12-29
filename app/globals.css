@@ -998,11 +998,16 @@ p {
 .capability-list li span:last-child {
   color: var(--muted);
 }
+.tool-group h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
 .tool-list {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 35px;
+  margin-bottom: 22px;
 }
 .education-list > div {
   display: grid;
