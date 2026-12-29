@@ -872,7 +872,7 @@ p {
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  background: var(--surface-raised);
+  background: transparent;
 }
 .detail-image img {
   display: block;

@@ -7,3 +7,7 @@ export const categories = [
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];
+
+export function usesContainedImages(category: string) {
+  return category === "detail-page" || category === "motion";
+}
