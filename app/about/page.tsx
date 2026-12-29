@@ -19,7 +19,7 @@ export default function AboutPage() {
       <div className="about-columns">
         <section>
           <p className="section-kicker">WHAT I DO</p>
-          <h2>할 수 있는 일</h2>
+          <h2>강점</h2>
           <ul className="capability-list">
             {profile.capabilities.map((item, index) => (
               <li key={item}>
@@ -29,10 +29,25 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+          <div className="about-experience">
+            <p className="section-kicker">EXPERIENCE</p>
+            <h2>경험</h2>
+            <div className="education-list">
+              {profile.education.map((item) => (
+                <div key={item.name}>
+                  <span>{item.period}</span>
+                  <p>
+                    {item.name}
+                    <small>{item.detail}</small>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
         <section>
-          <p className="section-kicker">TOOLS & EXPERIENCE</p>
-          <h2>도구와 경험</h2>
+          <p className="section-kicker">TOOLS</p>
+          <h2>사용 도구</h2>
           {profile.toolGroups.map((group) => (
             <div className="tool-group" key={group.name}>
               <h3>{group.name}</h3>
@@ -45,17 +60,6 @@ export default function AboutPage() {
               </div>
             </div>
           ))}
-          <div className="education-list">
-            {profile.education.map((item) => (
-              <div key={item.name}>
-                <span>{item.period}</span>
-                <p>
-                  {item.name}
-                  <small>{item.detail}</small>
-                </p>
-              </div>
-            ))}
-          </div>
           {profile.resume && (
             <a className="resume-link" href={profile.resume} download>
               이력서 내려받기 (PDF) ↗
@@ -66,7 +70,9 @@ export default function AboutPage() {
       <section className="contact-panel">
         <div>
           <p className="section-kicker">LET'S WORK TOGETHER</p>
-            <h2><a href={`mailto:${profile.email}`}>영상 제작 및 제품 홍보 문의</a></h2>
+          <h2>
+            <a href={`mailto:${profile.email}`}>영상 제작 및 제품 홍보 문의</a>
+          </h2>
         </div>
         <div>
           <a href={`mailto:${profile.email}`} className="contact-email">

@@ -32,14 +32,19 @@ export const profile = {
   ],
   education: [
     {
-      period: "2026 — 2027",
-      name: "멀티미디어 영상편집 과정",
-      detail: "영상 편집 · 포토샵 디자인",
+      period: "2026.11 — 2027.05",
+      name: "(멀티미디어) 영상편집 과정",
+      detail: "영상편집 · 디자인",
     },
     {
-      period: "2020 — 2026",
-      name: "IT융합전공",
-      detail: "웹 개발 · 게임 개발",
+      period: "2020.03 — 2026.02",
+      name: "울산대 IT융합전공",
+      detail: "웹 개발 · 앱 개발",
+    },
+    {
+      period: "2014.01 — 2016.01",
+      name: "게임 리뷰 블로그 운영",
+      detail: "블로그, 카페, 커뮤니티 활동 · 게임 개발",
     },
   ],
   showreel: "",

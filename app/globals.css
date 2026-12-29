@@ -1038,6 +1038,9 @@ p {
   margin: 0;
   padding: 0;
 }
+.about-experience {
+  margin-top: 32px;
+}
 .capability-list li {
   display: grid;
   grid-template-columns: 40px 1fr 20px;
@@ -1099,7 +1102,7 @@ p {
 }
 .education-list > div {
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 130px 1fr;
   padding: 14px 0;
   border-top: 1px solid var(--line);
   font-size: 10px;
