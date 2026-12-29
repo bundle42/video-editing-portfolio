@@ -24,7 +24,12 @@ export const profile = {
     },
     { name: "AI", tools: ["ChatGPT", "Claude", "Higgsfield", "ComfyUI"] },
   ],
-  capabilities: ["영상 편집", "웹 개발", "브랜드 콘텐츠", "상세 페이지"],
+  capabilities: [
+    "쇼츠 및 릴스 제작",
+    "브랜드 콘텐츠",
+    "상세 페이지 및 포스터 제작",
+    "웹사이트 개발",
+  ],
   education: [
     {
       period: "2026 — 2027",

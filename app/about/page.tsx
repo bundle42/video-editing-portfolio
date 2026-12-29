@@ -38,7 +38,9 @@ export default function AboutPage() {
               <h3>{group.name}</h3>
               <div className="tool-list">
                 {group.tools.map((tool) => (
-                  <span className="tag" key={tool}>{tool}</span>
+                  <span className="tag" key={tool}>
+                    {tool}
+                  </span>
                 ))}
               </div>
             </div>
@@ -63,12 +65,8 @@ export default function AboutPage() {
       </div>
       <section className="contact-panel">
         <div>
-          <p className="section-kicker">LET’S WORK TOGETHER</p>
-          <h2>
-            영상 제작 및 브랜드
-            <br />
-            마케팅 문의
-          </h2>
+          <p className="section-kicker">LET'S WORK TOGETHER</p>
+          <h2>영상 제작 및 제품 홍보 문의</h2>
         </div>
         <div>
           <a href={`mailto:${profile.email}`} className="contact-email">

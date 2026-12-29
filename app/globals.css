@@ -78,16 +78,33 @@ body {
   animation: splash-line 1.2s ease-out both;
 }
 @keyframes splash-away {
-  0%, 65% { opacity: 1; visibility: visible; }
-  100% { opacity: 0; visibility: hidden; }
+  0%,
+  65% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 @keyframes splash-reveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes splash-line {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 .cursor-stars {
   position: fixed;
@@ -1047,7 +1064,7 @@ p {
 .contact-panel h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(28px, 4vw, 45px);
+  font-size: clamp(28px, 4vw, 40px);
   line-height: 1.22;
   margin: 0;
 }
