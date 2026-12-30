@@ -3,6 +3,7 @@ import { profile } from "@/data/profile";
 import { publishedWorks } from "@/data/works";
 import { WorkCard } from "@/components/work-card";
 import { HeroWorksCarousel } from "@/components/hero-works-carousel";
+import { AboutContent } from "@/components/about-content";
 
 export default function Home() {
   const posters = publishedWorks.filter((work) => work.category === "poster");
@@ -76,6 +77,9 @@ export default function Home() {
           </div>
         </section>
       )}
+      <section id="about" className="home-about">
+        <AboutContent />
+      </section>
       <section className="home-cta page-shell">
         <p>THE NEXT FRAME IS YOURS</p>
         <Link href="/about">
