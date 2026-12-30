@@ -27,6 +27,62 @@ export type Work = {
 // 화면 구조를 확인하기 위한 가상 예시입니다. 실제 작업 정보로 교체하세요.
 export const works: Work[] = [
   {
+    slug: "turtle-beach-headset",
+    title: "Turtle Beach 헤드셋 상세 페이지",
+    category: "detail-page",
+    summary: "게이밍 오디오 브랜드 Turtle Beach를 소개하는 상세 페이지",
+    thumbnail: {
+      src: "/works/headset-detail-thumbnail.png",
+      alt: "Turtle Beach 헤드셋 상세 페이지 표지",
+      width: 860,
+      height: 620,
+    },
+    period: "2026.12.20",
+    role: ["상세 페이지 디자인"],
+    tools: [],
+    description:
+      "Turtle Beach의 게이밍 오디오 브랜드 이미지를 보라색 계열의 그래픽과 제품 사진으로 표현한 상세 페이지입니다. 브랜드 소개와 게이밍 환경을 긴 세로형 레이아웃으로 구성했습니다.",
+    media: [
+      {
+        type: "image",
+        src: "/works/headset-detail-page.png",
+        alt: "Turtle Beach 게이밍 헤드셋 상세 페이지",
+        width: 860,
+        height: 19790,
+      },
+    ],
+    featured: true,
+    published: true,
+  },
+  {
+    slug: "video-hmo-bvnn684",
+    title: "게을러터졌을 때 국룰",
+    category: "video",
+    summary: "게으른 순간의 공감 포인트를 유쾌하게 풀어낸 애니메이션 편집 영상",
+    thumbnail: {
+      src: "https://img.youtube.com/vi/_HmoBVNN684/hqdefault.jpg",
+      alt: "게을러터졌을 때 국룰 영상 썸네일",
+      width: 480,
+      height: 360,
+    },
+    period: "2026.12.30",
+    role: ["영상 편집"],
+    tools: [],
+    description:
+      "게으른 날 누구나 한 번쯤 겪는 순간을 애니메이션 장면과 연결해 유쾌하게 풀어낸 영상입니다. 짧은 흐름 안에서 공감과 웃음을 전달하는 데 초점을 맞췄습니다.",
+    media: [{ type: "youtube", videoId: "_HmoBVNN684" }],
+    videoNotes: {
+      planning:
+        "일상에서 게으름을 피우는 순간을 애니메이션의 표정과 동작에 빗대어 공감할 수 있는 짧은 콘텐츠를 기획했습니다.",
+      process:
+        "주제에 어울리는 장면을 선별하고, 장면 전환의 리듬을 맞추며 핵심 포인트가 자연스럽게 이어지도록 구성했습니다.",
+      feedback:
+        "장면 사이의 템포와 웃음 포인트가 잘 전달되는지 확인하고, 반복되는 구간은 줄여 흐름을 간결하게 다듬는 데 중점을 뒀습니다.",
+    },
+    published: false,
+    featured: false,
+  },
+  {
     slug: "slow-morning",
     title: "Slow Morning",
     category: "detail-page",
