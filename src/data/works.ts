@@ -172,7 +172,7 @@ export const works: Work[] = [
     tools: ["Premeier Pro", "Afrer Effects"],
     client: "개인 프로젝트 · 쇼츠 제작",
     description: "쇼츠 편집 영상 입니다.",
-    media: [{ type: "youtube", videoId: "GD4wT0XmxOA" }],
+    media: [{ type: "youtube", videoId: "GD4wT0XmxOA", vertical: true }],
     videoNotes: {
       planning:
         "요리할 때 상상하는 완벽한 모습과 실제 요리 과정에서 벌어지는 상황을 비교하여 시청자에게 공감과 재미를 전달하고자 하였다.",

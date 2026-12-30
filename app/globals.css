@@ -917,11 +917,12 @@ p {
   height: 100%;
   border: 0;
 }
-.video-frame.vertical {
-  aspect-ratio: 9/16;
-  max-height: 80vh;
-  width: auto;
-  margin: auto;
+@media (max-width: 760px) {
+  .video-frame.vertical {
+    aspect-ratio: 9/16;
+    width: min(100%, 45vh);
+    margin-inline: auto;
+  }
 }
 .detail-information {
   display: grid;
@@ -941,9 +942,12 @@ p {
   border-bottom: none;
 }
 .video-notes > div {
-  padding-top: 18px;
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 8px;
 }
 .video-notes h2 {
+  color: var(--accent);
   font-size: 14px;
   font-weight: 500;
   margin: 0 0 10px;
