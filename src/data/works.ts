@@ -15,6 +15,11 @@ export type Work = {
   client?: string;
   description: string;
   media: WorkMedia[];
+  videoNotes?: {
+    planning: string;
+    process: string;
+    feedback: string;
+  };
   featured?: boolean;
   published: boolean;
 };
@@ -168,6 +173,14 @@ export const works: Work[] = [
     client: "개인 프로젝트 · 쇼츠 제작",
     description: "쇼츠 편집 영상 입니다.",
     media: [{ type: "youtube", videoId: "GD4wT0XmxOA" }],
+    videoNotes: {
+      planning:
+        "요리할 때 상상하는 완벽한 모습과 실제 요리 과정에서 벌어지는 상황을 비교하여 시청자에게 공감과 재미를 전달하고자 하였다.",
+      process:
+        "상상과 현실의 대비가 잘 드러나도록 장면을 구성하고, 자막과 영상 편집을 통해 짧고 재미있게 표현하였다.",
+      feedback:
+        "일상적인 소재로 공감과 웃음을 유도한 점이 좋았다. 다만 장면 전환과 효과음을 보완하면 더욱 재미있는 영상이 될 것 같다.",
+    },
     featured: true,
     published: true,
   },

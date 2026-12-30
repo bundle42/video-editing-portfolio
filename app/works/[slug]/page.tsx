@@ -42,6 +42,20 @@ async function WorkDetailContent({ params }: Props) {
         {work.media.map((media, mediaIndex) => media.type === "image" ? <div className="detail-image" style={usesContainedImages(work.category) ? { width: media.width } : undefined} key={`${media.src}-${mediaIndex}`}><Image src={media.src} alt={media.alt} width={media.width} height={media.height} priority={mediaIndex === 0} sizes="(max-width: 900px) 100vw, 1100px" /></div> : <div className={`video-frame ${media.vertical ? "vertical" : ""}`} key={`${media.type}-${media.videoId}`}><iframe title={work.title} src={media.type === "youtube" ? `https://www.youtube-nocookie.com/embed/${media.videoId}` : `https://player.vimeo.com/video/${media.videoId}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>)}
       </div>
       <div className="detail-information"><section className="detail-description"><p className="section-kicker">ABOUT THE PROJECT</p><p>{work.description}</p></section><dl className="project-facts"><div><dt>프로젝트</dt><dd>{work.client}</dd></div><div><dt>작업 기간</dt><dd>{work.period}</dd></div><div><dt>담당 업무</dt><dd>{work.role.map((item) => <span className="tag" key={item}>{item}</span>)}</dd></div><div><dt>사용 도구</dt><dd>{work.tools.map((item) => <span className="tag" key={item}>{item}</span>)}</dd></div></dl></div>
+      {work.category === "video" && (
+        <section className="video-notes" aria-label="영상 작업 기록">
+          {([
+            ["기획 의도", work.videoNotes?.planning],
+            ["작업 과정", work.videoNotes?.process],
+            ["피드백", work.videoNotes?.feedback],
+          ] as const).map(([title, content]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <p>{content || "내용을 준비 중입니다."}</p>
+            </div>
+          ))}
+        </section>
+      )}
       <nav className="work-pagination" aria-label="다른 작업">{previous ? <Link href={`/works/${previous.slug}`}><span>← 이전 작업</span><strong>{previous.title}</strong></Link> : <span />}{next ? <Link href={`/works/${next.slug}`} className="next-work"><span>다음 작업 →</span><strong>{next.title}</strong></Link> : <span />}</nav>
     </article>
   );

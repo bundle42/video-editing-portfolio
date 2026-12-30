@@ -930,6 +930,35 @@ p {
   padding: 65px 4%;
   border-bottom: 1px solid var(--line);
 }
+.video-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 40px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.detail-information:has(+ .video-notes) {
+  border-bottom: none;
+}
+.video-notes > div {
+  padding-top: 18px;
+}
+.video-notes h2 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.video-notes p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-line;
+}
+@media (max-width: 680px) {
+  .video-notes {
+    grid-template-columns: 1fr;
+  }
+}
 .detail-description > p:last-child {
   max-width: 520px;
   font-size: 14px;
