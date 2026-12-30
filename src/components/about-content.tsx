@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AboutPortrait } from "@/components/about-portrait";
 import { EmailCopy } from "@/components/email-copy";
 import { profile } from "@/data/profile";
 
@@ -10,8 +11,11 @@ export function AboutContent() {
         <span>DAEGU, KR</span>
       </div>
       <div className="about-intro">
-        <p className="section-kicker">반갑습니다, {profile.name}입니다.</p>
-        <p className="about-lead">{profile.introduction}</p>
+        <div className="about-intro-text">
+          <p className="section-kicker">반갑습니다, {profile.name}입니다.</p>
+          <p className="about-lead">{profile.introduction}</p>
+        </div>
+        <AboutPortrait />
       </div>
       <div className="about-columns">
         <section>
